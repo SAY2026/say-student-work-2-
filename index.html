@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Form 4 Organic Chemistry Notes | Tanzania Syllabus | Pwani Mchangani Secondary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f7f0;
+            color: #1e2a1e;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        /* main container */
+        .notes-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 32, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid #cce3cc;
+        }
+
+        /* header with school theme */
+        .header {
+            background: linear-gradient(135deg, #1d4d1d, #0f3b0f);
+            color: white;
+            padding: 1.8rem 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .header h1 span {
+            background: #ffcd7e;
+            color: #1d4d1d;
+            padding: 0 12px;
+            border-radius: 40px;
+            font-size: 1.6rem;
+            display: inline-block;
+        }
+
+        .school-badge {
+            font-size: 1.1rem;
+            background: #e9f5e9;
+            color: #0f3b0f;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-weight: 600;
+            backdrop-filter: blur(2px);
+        }
+
+        .sub {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        /* topic navigation */
+        .topic-nav {
+            background: #eef5ea;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #cbddc4;
+            justify-content: center;
+        }
+
+        .topic-btn {
+            background: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1d4d1d;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            font-family: inherit;
+        }
+
+        .topic-btn.active {
+            background: #2b6e2b;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,32,0,0.15);
+        }
+
+        .topic-btn:hover {
+            background: #cbe5cb;
+            transform: translateY(-1px);
+        }
+
+        /* main content area */
+        .content {
+            padding: 2rem 2rem 2.5rem 2rem;
+        }
+
+        .topic-card {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .topic-card.active-topic {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* typography inside notes */
+        .topic-card h2 {
+            color: #1f4f1f;
+            border-left: 6px solid #4c9f4c;
+            padding-left: 18px;
+            margin-bottom: 1.2rem;
+            font-size: 1.8rem;
+        }
+
+        .topic-card h3 {
+            color: #2c5e2c;
+            margin: 1.2rem 0 0.6rem 0;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #d4e8d4;
+            padding-bottom: 5px;
+        }
+
+        .topic-card p, .topic-card li {
+            font-size: 1rem;
+            margin-bottom: 0.7rem;
+            color: #2c3a2c;
+        }
+
+        .topic-card ul, .topic-card ol {
+            margin: 0.6rem 0 1rem 1.8rem;
+        }
+
+        .info-box {
+            background: #eef9ee;
+            border-left: 6px solid #328f32;
+            padding: 1rem 1.4rem;
+            border-radius: 20px;
+            margin: 1.2rem 0;
+        }
+
+        .example-box {
+            background: #fff8e7;
+            border: 1px solid #ffdfaa;
+            border-radius: 20px;
+            padding: 0.8rem 1.4rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            background: #fefef5;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            border: 1px solid #cde2cd;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #d9eed9;
+            color: #1e401e;
+            font-weight: 700;
+        }
+
+        .reaction {
+            background: #faf5e6;
+            font-family: monospace;
+            font-size: 1rem;
+            padding: 10px;
+            border-radius: 14px;
+            overflow-x: auto;
+        }
+
+        footer {
+            background: #e2f0e2;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: #2c572c;
+            border-top: 1px solid #c0dbc0;
+        }
+
+        @media (max-width: 700px) {
+            .content {
+                padding: 1.2rem;
+            }
+            .topic-card h2 {
+                font-size: 1.5rem;
+            }
+            .topic-btn {
+                padding: 5px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .print-friendly {
+            margin-top: 20px;
+            text-align: right;
+        }
+        .print-btn {
+            background: none;
+            border: 1px solid #6f9e6f;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #2b5e2b;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .print-btn:hover {
+            background: #deecde;
+        }
+    </style>
+</head>
+<body>
+<div class="notes-container">
+    <div class="header">
+        <h1>📘 ORGANIC CHEMISTRY <span>Form Four</span></h1>
+        <div class="school-badge">🏫 Pwani Mchangani Secondary School</div>
+        <div class="sub">✔️ Based on Tanzania Ordinary Level Syllabus (Chemistry) | Competency-based</div>
+    </div>
+
+    <div class="topic-nav" id="topicNav">
+        <button class="topic-btn active" data-topic="intro">1. Introduction to Organic Chem</button>
+        <button class="topic-btn" data-topic="hydrocarbons">2. Hydrocarbons (Alkanes, Alkenes, Alkynes)</button>
+        <button class="topic-btn" data-topic="alcohols">3. Alcohols & Alkanols</button>
+        <button class="topic-btn" data-topic="carboxylic">4. Carboxylic Acids & Esters</button>
+        <button class="topic-btn" data-topic="polymers">5. Polymers & Natural Products</button>
+    </div>
+
+    <div class="content" id="contentArea">
+        <!-- Topic 1: Introduction -->
+        <div id="intro" class="topic-card active-topic">
+            <h2>🧪 Introduction to Organic Chemistry</h2>
+            <p><strong>Organic chemistry</strong> is the branch of chemistry that studies carbon-containing compounds (except carbonates, oxides, and carbides). Carbon atoms form stable covalent bonds and can link into chains/rings → millions of organic compounds.</p>
+            <div class="info-box">
+                💡 <strong>Why carbon?</strong> Tetravalency, catenation (self-linking), and ability to form single/double/triple bonds.
+            </div>
+            <h3>🔹 Homologous Series</h3>
+            <p>A family of organic compounds with the same functional group and general formula, where each successive member differs by a –CH₂– group.</p>
+            <ul>
+                <li><strong>Example:</strong> Alkanes (C<sub>n</sub>H<sub>2n+2</sub>), Alkenes (C<sub>n</sub>H<sub>2n</sub>), Alcohols (C<sub>n</sub>H<sub>2n+1</sub>OH).</li>
+                <li><strong>Trends:</strong> Gradual change in physical properties (boiling point, melting point, density).</li>
+            </ul>
+            <h3>🔹 Structural Formulas & Isomerism</h3>
+            <p><strong>Isomers</strong> are compounds with same molecular formula but different structural arrangements.</p>
+            <ul>
+                <li><strong>Chain isomerism:</strong> different carbon skeleton (e.g., butane vs 2-methylpropane).</li>
+                <li><strong>Position isomerism:</strong> same carbon skeleton but functional group at different positions.</li>
+                <li><strong>Functional group isomerism:</strong> different functional groups (e.g., aldehyde vs ketone).</li>
+            </ul>
+            <div class="example-box">
+                ✨ <strong>Example:</strong> C<sub>4</sub>H<sub>10</sub> → n-butane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>) and isobutane (CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>).
+            </div>
+            <h3>🔹 Nomenclature (IUPAC)</h3>
+            <p>Rules: identify longest carbon chain → number to give lowest locants to substituents → use prefixes (methyl, ethyl, etc.) and suffixes (-ane, -ene, -ol, -oic acid).</p>
+            <p><em>📌 Key for Tanzania exams: Master naming up to 6 carbons and common functional groups.</em></p>
+        </div>
+
+        <!-- Topic 2: Hydrocarbons (Alkanes, Alkenes, Alkynes) -->
+        <div id="hydrocarbons" class="topic-card">
+            <h2>⛽ Hydrocarbons: Alkanes, Alkenes & Alkynes</h2>
+            <p>Hydrocarbons contain only carbon and hydrogen atoms.</p>
+            <h3>🔹 Alkanes (Saturated)</h3>
+            <p>General formula: C<sub>n</sub>H<sub>2n+2</sub>; single bonds only; relatively unreactive but undergo combustion and substitution.</p>
+            <ul>
+                <li><strong>Physical properties:</strong> non-polar, insoluble in water, boiling point increases with chain length.</li>
+                <li><strong>Chemical reactions:</strong> Combustion (complete → CO₂ + H₂O), halogenation (UV light, substitution e.g., CH₄ + Cl₂ → CH₃Cl + HCl).</li>
+            </ul>
+            <h3>🔹 Alkenes (Unsaturated)</h3>
+            <p>General formula: C<sub>n</sub>H<sub>2n</sub>; contain carbon-carbon double bond (C=C). More reactive due to π-bond.</p>
+            <ul>
+                <li>Test: Decolorize brown bromine water (addition reaction).</li>
+                <li>Reactions: Hydrogenation (addition of H₂, Ni catalyst), hydration (add water to form alcohols), polymerization (e.g., ethene → polyethene).</li>
+            </ul>
+            <div class="reaction">
+                🔬 <strong>Example addition reaction:</strong> C₂H₄ + Br₂ → C₂H₄Br₂ (1,2-dibromoethane) - bromine water decolorizes.
+            </div>
+            <h3>🔹 Alkynes (Triple bond)</h3>
+            <p>General formula: C<sub>n</sub>H<sub>2n-2</sub>. Example: Ethyne (C₂H₂).</p>
+            <ul>
+                <li>Combustion: very hot flame (oxy-acetylene welding).</li>
+                <li>Addition reactions with Br₂, H₂, and HCl.</li>
+                <li>Test: forms precipitate with ammoniacal silver nitrate (white precipitate for terminal alkynes).</li>
+            </ul>
+            <table>
+                <tr><th>Homologous series</th><th>General formula</th><th>Example</th><th>Key reaction</th></tr>
+                <tr><td>Alkanes</td><td>CₙH₂ₙ₊₂</td><td>Methane (CH₄)</td><td>Substitution (halogenation)</td></tr>
+                <tr><td>Alkenes</td><td>CₙH₂ₙ</td><td>Ethene (C₂H₄)</td><td>Addition (Br₂, H₂O)</td></tr>
+                <tr><td>Alkynes</td><td>CₙH₂ₙ₋₂</td><td>Ethyne (C₂H₂)</td><td>Addition & combustion</td></tr>
+            </table>
+            <div class="info-box">
+                🌿 <strong>Source of hydrocarbons:</strong> Crude oil, natural gas; fractional distillation and cracking (formation of alkenes) are industrial processes.
+            </div>
+        </div>
+
+        <!-- Topic 3: Alcohols & Alkanols -->
+        <div id="alcohols" class="topic-card">
+            <h2>🍶 Alcohols (Alkanols)</h2>
+            <p>Alcohols contain the hydroxyl (-OH) functional group. General formula: C<sub>n</sub>H<sub>2n+1</sub>OH.</p>
+            <h3>🔹 Classification & Naming</h3>
+            <ul>
+                <li><strong>Primary (1°):</strong> –OH bonded to a carbon with two hydrogens (e.g., ethanol CH₃CH₂OH).</li>
+                <li><strong>Secondary (2°):</strong> –OH bonded to a carbon with one hydrogen (e.g., propan-2-ol).</li>
+                <li><strong>Tertiary (3°):</strong> –OH bonded to carbon with no hydrogen (e.g., 2-methylpropan-2-ol).</li>
+            </ul>
+            <h3>🔹 Physical properties</h3>
+            <p>Hydrogen bonding ⇒ higher boiling points than alkanes; small alcohols are soluble in water.</p>
+            <h3>🔹 Chemical reactions (Focus for Tanzania Exams)</h3>
+            <ul>
+                <li><strong>Combustion:</strong> burn in air to produce CO₂ + H₂O (clean flame).</li>
+                <li><strong>Oxidation:</strong> Primary alcohols → aldehydes → carboxylic acids (using K₂Cr₂O₇/H⁺). Secondary → ketones. Tertiary → no oxidation.</li>
+                <li><strong>Esterification:</strong> Alcohol + Carboxylic acid → ester + water (conc. H₂SO₄).</li>
+                <li><strong>Dehydration:</strong> with conc. H₂SO₄ at 170°C → alkene + water.</li>
+            </ul>
+            <div class="example-box">
+                🧪 <strong>Ethanol oxidation:</strong> CH₃CH₂OH + [O] → CH₃CHO (ethanal) then further → CH₃COOH (ethanoic acid).<br>
+                🧪 <strong>Dehydration:</strong> C₂H₅OH → C₂H₄ + H₂O (conc. H₂SO₄, 170°C)
+            </div>
+            <h3>🔹 Uses of Ethanol</h3>
+            <p>Beverage, industrial solvent, fuel (gasohol), antiseptic, manufacturing of perfumes and pharmaceuticals.</p>
+            <p><em>📝 Practical note: Fermentation of sugars (glucose) using yeast produces ethanol.</em></p>
+        </div>
+
+        <!-- Topic 4: Carboxylic Acids & Esters -->
+        <div id="carboxylic" class="topic-card">
+            <h2>🧴 Carboxylic Acids & Esters</h2>
+            <p><strong>Carboxylic acids</strong> contain the –COOH functional group (carboxyl group). General formula: C<sub>n</sub>H<sub>2n+1</sub>COOH.</p>
+            <h3>🔹 Properties of Carboxylic Acids</h3>
+            <ul>
+                <li><strong>Weak acids:</strong> partially ionize in water to form H⁺ and carboxylate ion.</li>
+                <li>Reactions: Neutralization (with NaOH to form salt + water), reaction with metals (Mg, Zn) releasing H₂ gas, reaction with carbonates (effervescence CO₂).</li>
+                <li>Example: Ethanoic acid (CH₃COOH) in vinegar, pungent smell.</li>
+            </ul>
+            <div class="reaction">
+                ⚗️ CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂ ↑ (brisk effervescence)
+            </div>
+            <h3>🔹 Esters (Fruity compounds)</h3>
+            <p>Formed from condensation reaction (esterification) between carboxylic acid and alcohol, with conc. H₂SO₄ as catalyst.</p>
+            <div class="info-box">
+                🌸 <strong>Ester general formula:</strong> R–COO–R' (where R from acid, R' from alcohol).<br>
+                Example: Ethanoic acid + Ethanol → Ethyl ethanoate (fruity smell) + H₂O.
+            </div>
+            <h3>🔹 Hydrolysis of Esters</h3>
+            <p>Esters can be broken back into alcohol and carboxylic acid by water in acidic or basic medium (saponification with NaOH gives soap).</p>
+            <table>
+                <tr><th>Compound</th><th>Formula</th><th>Use / Note</th></tr>
+                <tr><td>Methanoic acid</td><td>HCOOH</td><td>present in ant venom</td></tr>
+                <tr><td>Ethanoic acid</td><td>CH₃COOH</td><td>vinegar, food preservative</td></tr>
+                <tr><td>Ethyl ethanoate</td><td>CH₃COOCH₂CH₃</td><td>nail polish remover, banana flavor</td></tr>
+            </table>
+            <p><strong>📌 Laboratory test:</strong> Carboxylic acids turn blue litmus red, react with NaHCO₃ releasing CO₂. Esters have characteristic sweet/fruity odor.</p>
+        </div>
+
+        <!-- Topic 5: Polymers & Natural Products -->
+        <div id="polymers" class="topic-card">
+            <h2>🧬 Polymers & Natural Organic Products</h2>
+            <p><strong>Polymers:</strong> Large molecules made of repeating monomers (small units) linked by covalent bonds.</p>
+            <h3>🔹 Synthetic Polymers</h3>
+            <ul>
+                <li><strong>Addition polymerization:</strong> Alkenes (like ethene) polymerize under heat/pressure/catalyst to form polyethene (polythene) – used in plastic bags, containers.</li>
+                <li><strong>Polyvinyl chloride (PVC):</strong> from vinyl chloride; used for pipes, insulation.</li>
+                <li><strong>Polypropylene:</strong> from propene; strong, heat-resistant.</li>
+            </ul>
+            <div class="reaction">
+                🧪 n CH₂=CH₂ → [–CH₂–CH₂–]ₙ (polyethene)
+            </div>
+            <h3>🔹 Natural Polymers</h3>
+            <ul>
+                <li><strong>Carbohydrates:</strong> starch (glucose polymer), cellulose (plant cell walls).</li>
+                <li><strong>Proteins:</strong> polymers of amino acids; enzymes, hair, muscle.</li>
+                <li><strong>Nucleic acids:</strong> DNA, RNA – polymers of nucleotides.</li>
+            </ul>
+            <h3>🔹 Soaps & Detergents (Tanzania context)</h3>
+            <p>Soap is made by saponification of fats/oils (esters) with NaOH or KOH. Sodium salts of fatty acids are soaps. Detergents are synthetic surfactants that work in hard water.</p>
+            <div class="info-box">
+                🌍 <strong>Importance:</strong> Polymers improve daily life (packaging, textiles, medical devices); natural polymers are essential for life.
+            </div>
+            <h3>🔹 Environmental Impact</h3>
+            <p>Non-biodegradable plastics cause pollution; recycling and biodegradable plastics are solutions. Tanzania encourages waste management and reduction of single-use plastics.</p>
+            <p><strong>Summary for students:</strong> understand polymerization, distinguish natural vs synthetic, and know the process of soap making (fat + strong base).</p>
+        </div>
+    </div>
+    
+    <div class="print-friendly">
+        <button class="print-btn" id="printNotesBtn">🖨️ Print / Save as PDF</button>
+    </div>
+    <footer>
+        📚 Pwani Mchangani Secondary School – Form Four Organic Chemistry Notes | Aligned with Tanzania Ordinary Level Syllabus (Chemistry for Secondary Schools, Form 3-4) <br>
+        💡 For practical laboratory experiments, consult your Chemistry teacher. Revision questions: Naming hydrocarbons, draw structural formulas, reaction types.
+    </footer>
+</div>
+
+<script>
+    // tab switching logic
+    const topicBtns = document.querySelectorAll('.topic-btn');
+    const topicCards = document.querySelectorAll('.topic-card');
+
+    function activateTopic(topicId) {
+        // hide all cards
+        topicCards.forEach(card => {
+            card.classList.remove('active-topic');
+        });
+        const activeCard = document.getElementById(topicId);
+        if(activeCard) {
+            activeCard.classList.add('active-topic');
+        }
+        // update button active style
+        topicBtns.forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.getAttribute('data-topic') === topicId) {
+                btn.classList.add('active');
+            }
+        });
+    }
+
+    topicBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const topicVal = btn.getAttribute('data-topic');
+            if(topicVal === 'intro') activateTopic('intro');
+            else if(topicVal === 'hydrocarbons') activateTopic('hydrocarbons');
+            else if(topicVal === 'alcohols') activateTopic('alcohols');
+            else if(topicVal === 'carboxylic') activateTopic('carboxylic');
+            else if(topicVal === 'polymers') activateTopic('polymers');
+        });
+    });
+
+    // print functionality
+    const printBtn = document.getElementById('printNotesBtn');
+    printBtn.addEventListener('click', () => {
+        // Create a print-friendly clone of the whole content (visible only active topic optional? Better show full notes)
+        // But we can clone the whole container, but keep all topics visible for printing.
+        const originalContainer = document.querySelector('.notes-container');
+        const cloneContainer = originalContainer.cloneNode(true);
+        // Remove interactive button events in clone not needed, but ensure all topic cards are visible in print.
+        // In clone, make sure all .topic-card have display block for print media
+        const stylePrint = document.createElement('style');
+        stylePrint.textContent = `
+            @media print {
+                .topic-nav, .print-btn, .print-friendly, .topic-btn {
+                    display: none !important;
+                }
+                .topic-card {
+                    display: block !important;
+                    page-break-inside: avoid;
+                    break-inside: avoid;
+                }
+                body {
+                    background: white;
+                    margin: 0;
+                    padding: 0.5cm;
+                }
+                .notes-container {
+                    box-shadow: none;
+                    border: 1px solid #ccc;
+                }
+                .header {
+                    background: #1d4d1d;
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                }
+                .info-box, .example-box {
+                    break-inside: avoid;
+                }
+            }
+        `;
+        cloneContainer.prepend(stylePrint);
+        // remove active-topic limitation: make all topic cards visible for printing
+        const allCards = cloneContainer.querySelectorAll('.topic-card');
+        allCards.forEach(card => {
+            card.style.display = 'block';
+            card.classList.add('active-topic'); // ensure visibility
+        });
+        // hide the topic navigation bar in clone for cleaner print
+        const navClone = cloneContainer.querySelector('.topic-nav');
+        if(navClone) navClone.style.display = 'none';
+        const printCloneBtn = cloneContainer.querySelector('#printNotesBtn');
+        if(printCloneBtn) printCloneBtn.style.display = 'none';
+        
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write('<!DOCTYPE html><html><head><title>Organic Chemistry Notes - Pwani Mchangani Secondary</title><meta charset="UTF-8">');
+        printWindow.document.write('<style>body { font-family: "Segoe UI", Roboto, sans-serif; line-height: 1.4; margin: 1cm; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #aaa; padding: 6px; } .info-box { background: #eef9ee; padding: 8px; border-left: 4px solid green; } .example-box { background: #fff2df; }</style>');
+        printWindow.document.write('</head><body>');
+        printWindow.document.write(cloneContainer.innerHTML);
+        printWindow.document.write('</body></html>');
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+    });
+</script>
+</body>
+</html>
